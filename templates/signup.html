@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ role|title }} signup{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-aside"><div class="eyebrow light">JOIN SMARTHIRE</div><h1>{% if role=='hr' %}Build your team with a clearer view of talent.{% else %}Turn your skills into your next opportunity.{% endif %}</h1><p>Create your account to access a focused, simple recruitment experience.</p><div class="auth-aside-note">✦ &nbsp;Your next chapter starts here</div></div>
+<div class="auth-panel"><div class="form-kicker">{{ role|title }} portal</div><h2>Create your account</h2><p class="form-sub">It takes less than a minute to get started.</p>
+<form method="post" class="form-stack"><label>Full name<input type="text" name="name" placeholder="Your full name" required maxlength="120" autocomplete="name"></label><label>Email address<input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>{% if role=='hr' %}<label>Company<select name="company_id" required><option value="">Select your company</option>{% for c in companies %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>{% endif %}<label>Password<input type="password" name="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password"></label><button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button></form>
+<p class="form-switch">Already registered? <a href="{{ url_for('login', role=role) }}">Sign in</a></p><div class="role-switch">Registering for another portal? <a href="{{ url_for('signup', role='hr' if role=='fresher' else 'fresher') }}">{{ 'HR signup' if role=='fresher' else 'Fresher signup' }}</a></div>
+</div></section>
+{% endblock %}

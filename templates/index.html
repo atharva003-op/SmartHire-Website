@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}AI-powered fresher recruitment{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> A smarter way to start careers</div>
+    <h1>Great talent.<br><span class="gradient-text">Right opportunity.</span></h1>
+    <p class="hero-lead">SmartHire connects freshers with opportunities and helps HR teams discover promising talent through skill-based resume matching.</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{ url_for('signup', role='fresher') }}">Explore opportunities <span>→</span></a><a class="btn btn-outline btn-lg" href="{{ url_for('login', role='hr') }}">I'm hiring</a></div>
+    <div class="hero-proof"><div class="avatar-stack"><i>A</i><i>R</i><i>S</i><i>+</i></div><span>One place for freshers and recruiters</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div><div class="dash-card">
+      <div class="dash-head"><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-dot"></span><span class="dash-title">Candidate match overview</span></div>
+      <div class="match-top"><div><small>YOUR SKILL MATCH</small><h2>86<span>/100</span></h2><b class="positive">Strong match</b></div><div class="score-ring"><span>86%</span></div></div>
+      <div class="mini-line"></div><small class="muted">SKILL ALIGNMENT</small>
+      <div class="skill-row"><span>Python</span><div><i style="width:92%"></i></div><b>92%</b></div>
+      <div class="skill-row"><span>SQL</span><div><i style="width:84%"></i></div><b>84%</b></div>
+      <div class="skill-row"><span>Projects</span><div><i style="width:78%"></i></div><b>78%</b></div>
+      <div class="match-foot"><span class="check">✓</span> Skills matched to role requirements</div>
+    </div>
+    <div class="float-chip chip-one"><span>✦</span> Skill-based matching</div><div class="float-chip chip-two"><span>↗</span> Career opportunities</div>
+  </div>
+</section>
+<section class="trust-strip"><span>EXPLORE OPPORTUNITIES AT</span><div class="company-words"><b>Google</b><b>Microsoft</b><b>amazon</b><b>Infosys</b><b>TCS</b><b>IBM</b></div></section>
+<section class="section" id="how"><div class="section-heading"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Your next step, made easier.</h2><p>Whether you're starting your career or building a team, SmartHire keeps the journey clear.</p></div>
+<div class="steps-grid">
+  <article class="step-card"><div class="step-icon blue">01</div><h3>Create your account</h3><p>Choose the fresher or HR experience and sign in securely.</p></article>
+  <article class="step-card"><div class="step-icon violet">02</div><h3>Choose a role</h3><p>Freshers explore companies and domains that fit their interests.</p></article>
+  <article class="step-card"><div class="step-icon teal">03</div><h3>Get matched</h3><p>Upload a resume and see a skill-match score with improvement areas.</p></article>
+  <article class="step-card"><div class="step-icon orange">04</div><h3>Move forward</h3><p>HR teams review ranked applicants and update hiring decisions.</p></article>
+</div></section>
+<section class="cta-band"><div><div class="eyebrow light">READY WHEN YOU ARE</div><h2>Make your next move count.</h2><p>Start exploring opportunities or find your next great candidate.</p></div><div class="cta-buttons"><a class="btn btn-white" href="{{ url_for('signup', role='fresher') }}">Join as a fresher →</a><a class="btn btn-glass" href="{{ url_for('signup', role='hr') }}">Join as HR</a></div></section>
+{% endblock %}

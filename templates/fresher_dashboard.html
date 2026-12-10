@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% block title %}Fresher dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-wrap">
+<div class="welcome-row"><div><div class="eyebrow">FRESHER WORKSPACE</div><h1>Find where you <span class="gradient-text">fit best.</span></h1><p>Explore companies, choose a domain and see how your resume matches.</p></div><div class="welcome-badge"><span class="online-dot"></span> Your career space</div></div>
+<div class="stats-grid"><div class="stat-card"><span class="stat-icon">▦</span><div><small>COMPANIES</small><strong>{{ companies|length }}</strong></div></div><div class="stat-card"><span class="stat-icon purple">◎</span><div><small>YOUR APPLICATIONS</small><strong>{{ applications|length }}</strong></div></div><div class="stat-card"><span class="stat-icon green">✦</span><div><small>TOP MATCH SCORE</small><strong>{{ (applications|map(attribute='score')|max) if applications else '—' }}{% if applications %}<small>/100</small>{% endif %}</strong></div></div></div>
+<div class="content-heading"><div><h2>Explore companies</h2><p>Choose a company to view its available domains.</p></div><div class="search-box"><span>⌕</span><input id="companySearch" placeholder="Search companies..." oninput="filterCompanies()"></div></div>
+<div class="company-grid" id="companyGrid">
+{% for c in companies %}<article class="company-card" data-company="{{ c.name|lower }}"><div class="company-card-top"><div class="company-logo">{{ c.name[:1] }}</div><span class="company-tag">Hiring domains</span></div><h3>{{ c.name }}</h3><p>{{ c.domains|length }} domains available</p><div class="domain-chips">{% for d in c.domains[:3] %}<span>{{ d.name }}</span>{% endfor %}{% if c.domains|length>3 %}<span>+{{ c.domains|length-3 }} more</span>{% endif %}</div><button class="text-button" onclick="toggleDomains('domains-{{ c.id }}', this)">View domains <span>↓</span></button>
+<div class="domain-list" id="domains-{{ c.id }}" hidden>{% for d in c.domains %}<div class="domain-item"><div><b>{{ d.name }}</b><small>Skill-based resume evaluation</small></div><button class="btn btn-small btn-primary" onclick="openApply({{ c.id }}, {{ d.id }}, '{{ c.name|e }}', '{{ d.name|e }}')">Apply →</button></div>{% endfor %}</div></article>{% endfor %}
+</div>
+<section class="applications-section"><div class="content-heading"><div><h2>Your applications & skill feedback</h2><p>Review your score, see skill gaps and re-upload after you have practiced.</p></div></div>
+{% if applications %}
+<div class="application-feedback-list">
+{% for a in applications %}
+<article class="feedback-card">
+  <div class="feedback-head">
+    <div><span class="feedback-company">{{ a.company.name }}</span><h3>{{ a.domain.name }}</h3><span class="status status-{{ a.status|lower|replace(' ','-') }}">{{ a.status }}</span></div>
+    <div class="feedback-score"><strong>{{ a.score }}</strong><span>/100</span><small>Resume match</small></div>
+  </div>
+  <div class="feedback-columns">
+    <div class="skill-panel matched-panel"><h4><span>✓</span> Skills detected</h4>
+      {% if a.matched_skills %}<div class="skill-tags">{% for skill in a.matched_skills.split(', ') %}<span>{{ skill }}</span>{% endfor %}</div>{% else %}<p class="skill-empty">No target skills were detected in the extracted resume text yet.</p>{% endif %}
+    </div>
+    <div class="skill-panel missing-panel"><h4><span>＋</span> Skills to develop</h4>
+      {% if a.missing_skills %}<div class="skill-tags missing-tags">{% for skill in a.missing_skills.split(', ') %}<span>{{ skill }}</span>{% endfor %}</div>{% else %}<p class="skill-empty">Great! All skills in this starter checklist were detected.</p>{% endif %}
+    </div>
+  </div>
+  {% if a.missing_skills %}
+  <div class="learning-box">
+    <h4>Suggested learning plan</h4>
+    <p class="learning-intro">Build evidence of these skills through practice, then update your resume and try again.</p>
+    <ul>{% for skill in a.missing_skills.split(', ') %}
+      <li><b>{{ skill|title }}</b><span>{{ learning_tips.get(skill, 'Study the fundamentals, complete a small hands-on exercise and add a project demonstrating this skill to your resume.') }}</span></li>
+    {% endfor %}</ul>
+    <div class="learning-reminder">Tip: Learn and practice first. When you are ready, upload your updated resume for a fresh evaluation.</div>
+  </div>
+  {% else %}
+  <div class="learning-box learning-success"><h4>All listed skills detected</h4><p>Keep strengthening these skills with projects and practical experience. You can still update your resume whenever you have new achievements.</p></div>
+  {% endif %}
+  <div class="feedback-actions"><a class="table-link" href="{{ url_for('resume', application_id=a.id) }}" target="_blank">View submitted resume ↗</a>
+  <button class="btn btn-small btn-primary" onclick="openApply({{ a.company.id }}, {{ a.domain.id }}, '{{ a.company.name|e }}', '{{ a.domain.name|e }}')">Upload updated resume →</button></div>
+</article>
+{% endfor %}
+</div>
+{% else %}<div class="empty-state"><div class="empty-icon">▤</div><h3>Your applications will appear here</h3><p>Choose a company and domain above to submit your first resume.</p></div>{% endif %}
+</section></section>
+<div class="modal-backdrop" id="applyModal" hidden><div class="modal-card"><button class="modal-close" onclick="closeApply()" aria-label="Close">×</button><div class="form-kicker">RESUME SUBMISSION</div><h2>Apply to <span id="modalCompany"></span></h2><p class="form-sub">Selected domain: <b id="modalDomain"></b></p><form method="post" action="{{ url_for('apply') }}" enctype="multipart/form-data" class="form-stack"><input type="hidden" name="company_id" id="modalCompanyId"><input type="hidden" name="domain_id" id="modalDomainId"><label class="upload-zone"><span class="upload-icon">↑</span><b>Choose your resume</b><small>PDF or DOCX · Maximum 8 MB</small><input type="file" name="resume" accept=".pdf,.docx" required onchange="showFileName(this)"><span id="fileName" class="file-name">No file selected</span></label><div class="notice">Your resume will be evaluated against this domain's skill requirements. The score is an indicative matching aid.</div><button class="btn btn-primary btn-full" type="submit">Upload & evaluate resume →</button></form></div></div>
+{% endblock %}

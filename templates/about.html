@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}About SmartHire{% endblock %}
+{% block content %}
+<section class="about-hero">
+  <div class="eyebrow">ABOUT SMARTHIRE</div>
+  <h1>Better connections between <span class="gradient-text">skills and opportunity.</span></h1>
+  <p>SmartHire is an AI-assisted recruitment platform concept designed to make fresher applications easier to understand and candidate discovery more structured for HR teams.</p>
+  <div class="about-actions"><a class="btn btn-primary" href="{{ url_for('signup', role='fresher') }}">Get started as a fresher →</a><a class="btn btn-outline" href="{{ url_for('signup', role='hr') }}">Join as HR</a></div>
+</section>
+<section class="about-content">
+  <div class="about-feature"><div class="about-icon">◎</div><h2>For freshers</h2><p>Explore seven sample companies, select a career domain, submit a PDF or DOCX resume and receive an indicative skill-match score.</p></div>
+  <div class="about-feature"><div class="about-icon purple">↗</div><h2>For HR teams</h2><p>Review candidates applying to your registered company, filter by domain, compare match scores and update application decisions.</p></div>
+  <div class="about-feature"><div class="about-icon green">✦</div><h2>Learn and improve</h2><p>See which target skills were found in your resume and which were not detected, with practical suggestions to guide further learning.</p></div>
+</section>
+<section class="about-note"><h2>How SmartHire evaluates resumes</h2><p>The current project version extracts readable text from resumes and compares it with a curated list of skills for the selected domain. The score is an indicative keyword match, not a guarantee of job suitability. Resume formatting, context and real ability may not be fully captured, so candidates should keep learning and HR teams should always review applications themselves.</p></section>
+{% endblock %}

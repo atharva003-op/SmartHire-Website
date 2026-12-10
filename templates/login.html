@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ role|title }} login{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-aside"><div class="eyebrow light">WELCOME BACK</div><h1>{% if role=='hr' %}Find the people who move your business forward.{% else %}Your career journey starts with one good step.{% endif %}</h1><p>{% if role=='hr' %}Review skill-matched candidates, compare profiles and make confident hiring decisions.{% else %}Explore companies, choose your domain and discover how your skills align with opportunities.{% endif %}</p><div class="auth-aside-note">✦ &nbsp;A clearer path from skills to opportunity</div></div>
+<div class="auth-panel"><div class="form-kicker">{{ role|title }} portal</div><h2>Welcome back</h2><p class="form-sub">Sign in to continue to your {{ role }} dashboard.</p>
+<form method="post" class="form-stack"><label>Email address<input type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label><label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label><button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button></form>
+<p class="form-switch">New to SmartHire? <a href="{{ url_for('signup', role=role) }}">Create an account</a></p><div class="role-switch">Looking for a different portal? <a href="{{ url_for('login', role='hr' if role=='fresher' else 'fresher') }}">{{ 'HR login' if role=='fresher' else 'Fresher login' }}</a></div>
+</div></section>
+{% endblock %}
